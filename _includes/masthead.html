@@ -1,0 +1,25 @@
+<header class="masthead" role="banner">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="ats-nav" aria-label="Primary navigation">
+        <a class="site-logo" href="{{ '/' | relative_url }}" aria-label="Altus Tech Services home">
+          <img src="{{ site.masthead_logo | relative_url }}" alt="" width="310" height="160">
+        </a>
+        <a class="site-title" href="{{ '/' | relative_url }}">Altus <span>Tech Services</span></a>
+        <ul class="visible-links ats-desktop-nav">
+          {% for link in site.data.navigation.main %}
+            <li class="masthead__menu-item"><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+        <details class="ats-mobile-nav">
+          <summary>Menu</summary>
+          <ul>
+            {% for link in site.data.navigation.main %}
+              <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </div>
+</header>

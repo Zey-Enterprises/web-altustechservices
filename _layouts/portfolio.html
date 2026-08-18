@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% include page__hero.html %}
+<main id="main" class="ats-main" tabindex="-1">
+  <article class="ats-page ats-portfolio-detail" itemscope itemtype="https://schema.org/CreativeWork">
+    <div class="ats-content">
+      <div class="ats-detail-grid">
+        {% if page.image %}
+          <figure class="ats-detail-image">
+            <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1200" height="800">
+          </figure>
+        {% endif %}
+        <div>
+          {% if page.summary %}<p class="ats-page-lead">{{ page.summary }}</p>{% endif %}
+          {% if page.services %}
+            <h2>Work included</h2>
+            <ul class="ats-chip-list">
+              {% for service in page.services %}<li>{{ service }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+          {% if page.website_url %}<p><a class="ats-button" href="{{ page.website_url }}" target="_blank" rel="noopener noreferrer">Visit the live website <span aria-hidden="true">↗</span></a></p>{% endif %}
+        </div>
+      </div>
+      {{ content }}
+      {% include social-share.html %}
+      <p class="ats-back-link"><a href="{{ '/portfolio/' | relative_url }}">← Back to the portfolio</a></p>
+    </div>
+  </article>
+</main>

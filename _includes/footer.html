@@ -1,0 +1,36 @@
+{% assign contact = site.data.contact %}
+{% capture email_href %}mailto:{{ contact.email }}?subject={{ contact.email_subject | uri_escape }}&body={{ contact.email_body | uri_escape }}{% endcapture %}
+<footer class="page__footer" id="footer">
+  <div class="ats-footer-inner">
+    <div class="ats-footer-brand">
+      <img src="{{ site.logo | relative_url }}" alt="Altus Tech Services" width="410" height="398">
+      <p>Websites and technology that work for your business.</p>
+    </div>
+    <nav class="ats-footer-nav" aria-label="Footer navigation">
+      <h2>Explore</h2>
+      <ul>
+        {% for link in site.data.navigation.main %}{% unless link.url == '/' %}<li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>{% endunless %}{% endfor %}
+      </ul>
+    </nav>
+    <div class="ats-footer-contact">
+      <h2>Start a conversation</h2>
+      <p><a href="{{ email_href | strip }}">{{ contact.email }}</a></p>
+      <p><a href="{{ contact.schedule_url }}" target="_blank" rel="noopener noreferrer">Schedule a free consultation</a></p>
+      {% if site.footer.links %}
+        <h2 class="ats-footer-social-heading">Find Altus online</h2>
+        <ul class="ats-social-links">
+          {% for link in site.footer.links %}
+            {% if link.label and link.url %}
+              <li><a href="{{ link.url }}" target="_blank" rel="nofollow noopener noreferrer"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i><span>{{ link.label }}</span></a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+  <div class="ats-footer-legal">
+    {% assign ats_build_year = site.time | date: '%Y' %}
+    <p>&copy; <span data-ats-current-year data-build-year="{{ ats_build_year }}">{{ ats_build_year }}</span> Altus Tech Services, part of the <a href="https://www.zeyenterprises.com/" target="_blank" rel="noopener noreferrer">Zey Enterprises</a> portfolio.</p>
+    <p>Remote work nationwide. Onsite service by arrangement along Colorado's Front Range.</p>
+  </div>
+</footer>

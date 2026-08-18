@@ -1,0 +1,16 @@
+main:
+  - title: "Home"
+    url: /
+  - title: "Websites"
+    url: /websites/
+  - title: "Tech Services"
+    url: /tech-services/
+  - title: "Portfolio"
+    url: /portfolio/
+  - title: "Pricing"
+    url: /pricing/
+  - title: "About"
+    url: /about/
+  - title: "Contact"
+    url: /contact/
+

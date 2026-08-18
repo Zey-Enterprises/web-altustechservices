@@ -1,0 +1,14 @@
+{% assign contact = site.data.contact %}
+{% capture email_href %}mailto:{{ contact.email }}?subject={{ contact.email_subject | uri_escape }}&body={{ contact.email_body | uri_escape }}{% endcapture %}
+<section class="ats-cta">
+  <div>
+    <p class="ats-kicker">{{ include.kicker | default: 'Let’s solve it' }}</p>
+    <h2>{{ include.title | default: 'Tell us what you are trying to accomplish.' }}</h2>
+    <p>{{ include.text | default: 'You do not need to diagnose the category first. Bring us the website, business, network, or technology problem, and we will help identify a sensible next step.' }}</p>
+  </div>
+  <div class="ats-cta__actions">
+    <a class="ats-button ats-button--light" href="{{ email_href | strip }}">Email project details</a>
+    {% include google_scheduling_proxy_button.html id=include.scheduler_id label="Schedule a free consultation" class="ats-button ats-button--outline-light" %}
+  </div>
+</section>
+

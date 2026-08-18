@@ -1,0 +1,59 @@
+{% assign hero = page.header %}
+{% assign overlay_images = hero.overlay_images %}
+{% assign overlay_title = hero.overlay_title | default: page.title | default: site.title %}
+{% assign overlay_title_width = hero.overlay_title_width | default: '100%' %}
+{% assign mobile_overlay_title_width = hero.mobile_overlay_title_width | default: overlay_title_width %}
+{% assign default_focal = hero.overlay_image_focal_point | default: '50% 50%' %}
+{% assign default_anchor = hero.overlay_image_anchor_point | default: '50% 50%' %}
+{% assign overlay_count = 0 %}
+{% if overlay_images and overlay_images.size > 0 %}
+  {% assign overlay_count = overlay_images.size %}
+{% elsif hero.overlay_image %}
+  {% assign overlay_count = 1 %}
+{% endif %}
+{% assign has_carousel = false %}{% if overlay_count > 1 %}{% assign has_carousel = true %}{% endif %}
+{% assign overlay_filter_css = 'transparent' %}
+{% assign filter = hero.overlay_filter | default: '' | strip %}
+{% unless filter == '' or filter == 'false' or filter == 'none' or filter == 'transparent' %}
+  {% if filter contains 'gradient(' or filter contains 'rgb(' or filter contains 'rgba(' or filter contains '#' or filter contains 'var(' %}
+    {% assign overlay_filter_css = filter %}
+  {% else %}
+    {% capture overlay_filter_css %}rgba(0,0,0,{{ filter }}){% endcapture %}
+  {% endif %}
+{% endunless %}
+
+<header
+  class="page__hero--overlay ats-overlay {% if has_carousel %}ats-overlay-carousel{% else %}ats-overlay-hero{% endif %}"
+  {% if overlay_count > 0 %}data-ats-overlay{% endif %}
+  {% if has_carousel %}data-ats-overlay-carousel data-ats-overlay-interval="{{ hero.overlay_interval | default: 5200 }}"{% endif %}
+  style="--ats-overlay-base-color: {{ hero.overlay_color | default: '#0d2734' }}; --ats-overlay-filter: {{ overlay_filter_css | strip }}; --ats-overlay-title-width: {{ overlay_title_width }}; --ats-overlay-title-mobile-width: {{ mobile_overlay_title_width }};"
+>
+  {% if overlay_count > 0 %}
+    <div class="ats-overlay-viewport" aria-hidden="true">
+      {% if overlay_images and overlay_images.size > 0 %}
+        {% for slide in overlay_images %}
+          {% assign focal = slide.focal_point | default: default_focal %}
+          {% assign anchor = slide.anchor_point | default: default_anchor %}
+          <div class="ats-overlay-slide{% if forloop.first %} is-active{% endif %}" data-ats-overlay-slide data-ats-overlay-image="{{ slide.image | relative_url }}" data-focal-point="{{ focal }}" data-anchor-point="{{ anchor }}" style="background-image:url('{{ slide.image | relative_url }}')"{% unless forloop.first %} aria-hidden="true"{% endunless %}></div>
+        {% endfor %}
+      {% else %}
+        <div class="ats-overlay-slide is-active" data-ats-overlay-slide data-ats-overlay-image="{{ hero.overlay_image | relative_url }}" data-focal-point="{{ default_focal }}" data-anchor-point="{{ default_anchor }}" style="background-image:url('{{ hero.overlay_image | relative_url }}')"></div>
+      {% endif %}
+    </div>
+  {% endif %}
+  <div class="wrapper">
+    {% if hero.kicker %}<p class="ats-kicker ats-kicker--overlay">{{ hero.kicker }}</p>{% endif %}
+    <h1 id="page-title" class="page__title" itemprop="headline">{{ overlay_title | markdownify | remove: '<p>' | remove: '</p>' }}</h1>
+    {% if page.tagline %}<p class="page__lead">{{ page.tagline | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% elsif page.excerpt %}<p class="page__lead">{{ page.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+    {% if hero.actions %}
+      <div class="page__hero-actions">
+        {% for action in hero.actions %}
+          {% assign action_url = action.url | default: action.link %}
+          {% if action_url %}<a href="{{ action_url | relative_url }}" class="{{ action.class | default: 'ats-button ats-button--light' }}">{{ action.label | default: action.title | default: 'Learn more' }}</a>{% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% if hero.caption %}<span class="page__hero-caption">{{ hero.caption | markdownify | remove: '<p>' | remove: '</p>' }}</span>{% endif %}
+</header>
+

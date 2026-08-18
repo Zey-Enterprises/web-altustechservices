@@ -16,3 +16,9 @@ _site/
 # counterproductive to check this file into the repository.
 # Details at https://github.com/github/pages-gem/issues/768
 Gemfile.lock
+
+# Local reference material for Codex; never part of the production site.
+.codex/
+
+# One-time browser captures and local validation artifacts.
+output/

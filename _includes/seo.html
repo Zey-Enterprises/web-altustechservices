@@ -1,0 +1,36 @@
+{% assign page_title = page.title | default: site.title %}
+{% unless page_title contains site.title %}{% assign seo_title = page_title | append: ' ' | append: site.title_separator | append: ' ' | append: site.title %}{% else %}{% assign seo_title = page_title %}{% endunless %}
+{% assign description = page.description | default: page.summary | default: page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | escape %}
+{% assign canonical = page.canonical_url | default: page.url | replace: '/index.html', '/' | absolute_url %}
+{% assign social_image = page.og_image | default: page.image | default: page.header.overlay_images[0].image | default: page.header.overlay_image | default: site.og_image %}
+{% assign social_image_alt = page.og_image_alt | default: page.image_alt | default: site.og_image_alt %}
+<title>{{ seo_title | strip_html | escape }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{% if page.collection == 'portfolio' %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page_title | strip_html | escape }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+{% if social_image %}<meta property="og:image" content="{{ social_image | absolute_url }}">{% endif %}
+{% if social_image_alt %}<meta property="og:image:alt" content="{{ social_image_alt | escape }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | strip_html | escape }}">
+<meta name="twitter:description" content="{{ description }}">
+{% if social_image %}<meta name="twitter:image" content="{{ social_image | absolute_url }}">{% endif %}
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": {{ site.title | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "email": {{ site.data.contact.email | jsonify }},
+  "areaServed": ["United States", "Colorado Front Range", "Bailey, Colorado", "Conifer, Colorado"],
+  "parentOrganization": {"@type": "Organization", "name": "Zey Enterprises, LLC"},
+  "sameAs": {{ site.social.links | jsonify }}
+}
+</script>
+{% endif %}

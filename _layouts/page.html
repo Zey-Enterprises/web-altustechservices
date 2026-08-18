@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign has_hero = false %}
+{% if page.header.overlay_color or page.header.overlay_image or page.header.overlay_images %}{% assign has_hero = true %}{% endif %}
+{% if has_hero %}{% include page__hero.html %}{% endif %}
+
+<main id="main" class="ats-main" tabindex="-1">
+  <article class="ats-page" itemscope itemtype="https://schema.org/WebPage">
+    {% unless has_hero %}
+      <header class="ats-page-header">
+        {% if page.kicker %}<p class="ats-kicker">{{ page.kicker }}</p>{% endif %}
+        <h1>{{ page.title }}</h1>
+        {% if page.tagline %}<p class="ats-page-lead">{{ page.tagline }}</p>{% endif %}
+      </header>
+    {% endunless %}
+    <div class="ats-content" itemprop="mainContentOfPage">
+      {{ content }}
+    </div>
+  </article>
+</main>
+

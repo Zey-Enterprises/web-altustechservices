@@ -1,0 +1,27 @@
+{% assign scheduling_id = include.id | default: 'ats-scheduler' | strip %}
+{% assign scheduling_url = include.url | default: site.data.contact.schedule_url | strip %}
+{% assign scheduling_fallback_url = scheduling_url | split: '?' | first | strip %}
+{% assign scheduling_label = include.label | default: site.data.contact.schedule_label %}
+{% assign scheduling_class = include.class | default: 'ats-button' %}
+{% if scheduling_url != '' %}
+<link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+<script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+<div id="{{ scheduling_id }}" class="ats-scheduling-proxy">
+  <a href="{{ scheduling_fallback_url }}" class="{{ scheduling_class }}" target="_blank" rel="noopener noreferrer">{{ scheduling_label }}</a>
+  <div class="ats-scheduling-native" aria-hidden="true"></div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('{{ scheduling_id }}'); if(!root)return;
+  var trigger=root.querySelector('a'); var mobileQuery=window.matchMedia('(max-width: 767px)'); var observer;
+  function nativeButton(){return root.querySelector('.ats-scheduling-native button')||root.querySelector('.ats-scheduling-native + button');}
+  function setMode(){root.classList.toggle('is-fallback-link',mobileQuery.matches);root.classList.toggle('is-popover-enabled',!mobileQuery.matches&&!!nativeButton());}
+  function wire(){if(!trigger||trigger.dataset.schedulingBound==='true')return;trigger.dataset.schedulingBound='true';trigger.addEventListener('click',function(event){if(mobileQuery.matches)return;var button=nativeButton();if(!button){root.classList.remove('is-popover-enabled');return;}event.preventDefault();button.click();});}
+  function load(){if(root.dataset.schedulingLoaded==='true'){wire();return;}if(!window.calendar||!window.calendar.schedulingButton){window.setTimeout(load,150);return;}root.dataset.schedulingLoaded='true';window.calendar.schedulingButton.load({url:'{{ scheduling_url }}',color:'#17647a',label:'{{ scheduling_label | escape }}',target:root.querySelector('.ats-scheduling-native')});wire();setMode();observer=new MutationObserver(function(){wire();setMode();});observer.observe(root,{childList:true,subtree:true});}
+  function sync(){setMode();if(!mobileQuery.matches)load();}
+  if(mobileQuery.addEventListener)mobileQuery.addEventListener('change',sync);else mobileQuery.addListener(sync);
+  if(document.readyState==='complete')sync();else window.addEventListener('load',sync,{once:true});
+})();
+</script>
+{% endif %}
+

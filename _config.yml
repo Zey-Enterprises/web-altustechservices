@@ -1,0 +1,107 @@
+title: "Altus Tech Services"
+title_separator: "|"
+description: "Professional websites and practical technology help for small businesses, professionals, organizations, and Colorado Front Range clients."
+url: "https://altustechservices.com"
+baseurl: ""
+repository: "Zey-Enterprises/web-altustechservices"
+timezone: "America/Denver"
+locale: "en-US"
+permalink: /:title/
+
+logo: "/assets/images/brand/altus-logo-full.webp"
+masthead_logo: "/assets/images/brand/altus-mark.webp"
+og_image: "/assets/images/hero/web-design.webp"
+og_image_alt: "A professional website design workspace in the Altus Tech Services color palette"
+minimal_mistakes_skin: "ats"
+search: false
+
+plugins:
+  - jekyll-include-cache
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - .codex/
+  - .bundle/
+  - .jekyll-cache/
+  - .sass-cache/
+  - .theme-source
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - output/
+  - vendor/
+
+include:
+  - _pages
+
+collections:
+  portfolio:
+    output: true
+    permalink: /portfolio/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+      classes: wide
+      header:
+        overlay_color: "#0d2734"
+        overlay_filter: "linear-gradient(90deg, rgba(7, 24, 34, 0.96) 0%, rgba(7, 24, 34, 0.78) 48%, rgba(7, 24, 34, 0.20) 100%)"
+        overlay_image_focal_point: "66% 50%"
+        overlay_image_anchor_point: "66% 50%"
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: page
+      classes: wide
+      permalink: /:basename/
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      layout: portfolio
+      share: true
+
+social:
+  name: "Altus Tech Services"
+  type: "ProfessionalService"
+  links:
+    - "https://www.linkedin.com/company/altus-tech-services/"
+    - "https://nextdoor.com/page/altus-tech-services-bailey-co"
+    - "https://www.yelp.com/biz/altus-tech-services-bailey"
+
+footer:
+  since: 2026
+  links:
+    - label: "LinkedIn"
+      icon: "fab fa-linkedin"
+      url: "https://www.linkedin.com/company/altus-tech-services/"
+    - label: "Nextdoor"
+      icon: "fas fa-house"
+      url: "https://nextdoor.com/page/altus-tech-services-bailey-co"
+    - label: "Yelp"
+      icon: "fab fa-yelp"
+      url: "https://www.yelp.com/biz/altus-tech-services-bailey"
+
+social_share:
+  providers:
+    - linkedin
+    - os-share
+    - print
+    - link
+  message: "See this work from Altus Tech Services:"
+
+atom_feed:
+  hide: true
+
+sass:
+  style: compressed
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  smart_quotes: ["apos", "apos", "quot", "quot"]

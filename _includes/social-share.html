@@ -1,0 +1,36 @@
+{% assign document = post | default: page %}
+{% if document.share %}
+  {% assign share_url = document.url | absolute_url %}
+  {% assign share_title = document.share_title | default: document.title | default: site.title %}
+  {% assign share_message = site.social_share.message | default: "See this work from Altus Tech Services:" %}
+  {% assign share_providers = site.social_share.providers %}
+  {% if share_providers == nil or share_providers.size == 0 %}
+    {% assign share_providers = "linkedin,os-share,print,link" | split: "," %}
+  {% endif %}
+  <section class="ats-share" data-ats-share aria-label="Share this page">
+    <span class="ats-share__label">Share</span>
+    <span class="ats-share__links">
+      {% for provider in share_providers %}
+        {% assign provider_key = provider | downcase | strip %}
+        {% if provider_key == "linkedin" %}
+          <a class="ats-share__link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | uri_escape }}" target="_blank" rel="noopener" data-ats-share-popup aria-label="Share on LinkedIn" title="Share on LinkedIn">
+            <i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
+          </a>
+        {% elsif provider_key == "os-share" %}
+          <button class="ats-share__button" type="button" data-ats-native-share data-share-title="{{ share_title | escape_once }}" data-share-text="{{ share_message | escape_once }}" data-share-url="{{ share_url | escape_once }}" aria-label="Share this page" title="Share this page">
+            <i class="fas fa-share-nodes" aria-hidden="true"></i><span>Share</span>
+          </button>
+        {% elsif provider_key == "print" %}
+          <button class="ats-share__button" type="button" data-ats-print aria-label="Print this page" title="Print this page">
+            <i class="fas fa-print" aria-hidden="true"></i><span>Print</span>
+          </button>
+        {% elsif provider_key == "link" %}
+          <button class="ats-share__button" type="button" data-ats-copy-link data-share-url="{{ share_url | escape_once }}" aria-label="Copy link" title="Copy link">
+            <i class="fas fa-link" aria-hidden="true"></i><span>Copy link</span>
+          </button>
+        {% endif %}
+      {% endfor %}
+      <span class="ats-share__feedback" data-ats-share-feedback hidden aria-live="polite"></span>
+    </span>
+  </section>
+{% endif %}

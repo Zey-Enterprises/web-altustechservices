@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+remote_name="${1:-}"
+
+base_domain='altustechservices.com'
+
+case "$remote_name" in
+  dev)
+    subdomain='dev'
+    ;;
+  staging)
+    subdomain='staging'
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+local_oid="$(git rev-parse HEAD)"
+source_branch="$(git rev-parse --abbrev-ref HEAD)"
+remote_branch='main'
+deploy_domain="${subdomain}.${base_domain}"
+deploy_url="https://${deploy_domain}"
+
+tmpdir="$(mktemp -d)"
+
+cleanup() {
+  git worktree remove --force "$tmpdir" >/dev/null 2>&1 || true
+  rm -rf "$tmpdir" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+git worktree add --detach "$tmpdir" "$local_oid" >/dev/null
+
+pushd "$tmpdir" >/dev/null
+
+printf '%s\n' "$deploy_domain" > CNAME
+
+BASE_DOMAIN="$base_domain" DEPLOY_URL="$deploy_url" python3 <<'PY'
+from pathlib import Path
+import os
+import re
+import sys
+
+base_domain = os.environ["BASE_DOMAIN"]
+deploy_url = os.environ["DEPLOY_URL"]
+
+path = Path("_config.yml")
+text = path.read_text()
+
+new_text, n1 = re.subn(
+    r'(?m)^url:\s*".*"$',
+    f'url: "{deploy_url}"',
+    text,
+    count=1,
+)
+
+if n1 != 1:
+    sys.stderr.write("pre-push: expected exactly one url line in _config.yml\n")
+    sys.exit(1)
+
+path.write_text(new_text)
+
+robots_path = Path("robots.txt")
+if robots_path.exists():
+    robots_text = robots_path.read_text()
+    domain_pattern = re.escape(base_domain)
+    url_pattern = re.compile(rf"https?://(?:[A-Za-z0-9-]+\.)*(?:www\.)?{domain_pattern}")
+    new_robots_text = url_pattern.sub(deploy_url, robots_text)
+    robots_path.write_text(new_robots_text)
+PY
+
+git add _config.yml CNAME
+
+if [[ -f robots.txt ]]; then
+  git add robots.txt
+fi
+
+if git diff --cached --quiet; then
+  echo "pre-push: no remote-specific changes detected; refusing $remote_name push." >&2
+  exit 1
+fi
+
+git -c user.name="pre-push hook" \
+    -c user.email="hook@local" \
+    commit -m "Apply ${remote_name} deployment settings to build ${remote_branch} from ${source_branch}@$(git rev-parse --short HEAD)" >/dev/null
+
+git push --no-verify --force-with-lease "$remote_name" HEAD:"$remote_branch"
+
+popd >/dev/null
+
+echo "pre-push: pushed ${remote_name}-specific commit to '$remote_name' and cancelled original push." >&2
+exit 1

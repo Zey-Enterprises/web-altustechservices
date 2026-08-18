@@ -1,0 +1,21 @@
+{% assign item = include.item %}
+<article class="ats-portfolio-card" data-kind="{{ item.kind }}">
+  {% if item.image %}
+    <a class="ats-portfolio-card__image" href="{{ item.url | relative_url }}" aria-label="View {{ item.title }} project details">
+      <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title | escape }}" width="1200" height="800" loading="lazy">
+    </a>
+  {% endif %}
+  <div class="ats-portfolio-card__body">
+    <p class="ats-eyebrow">{{ item.client_type | default: item.kind | replace: '-', ' ' }}</p>
+    <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+    <p>{{ item.summary }}</p>
+    <ul class="ats-mini-list">
+      {% for service in item.services limit: 3 %}<li>{{ service }}</li>{% endfor %}
+    </ul>
+    <div class="ats-card-actions">
+      <a href="{{ item.url | relative_url }}">Project details</a>
+      {% if item.website_url %}<a href="{{ item.website_url }}" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  </div>
+</article>
+
