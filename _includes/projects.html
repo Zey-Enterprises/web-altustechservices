@@ -1,0 +1,11 @@
+{% assign works = site.portfolio | sort: 'sort_order' %}
+<div class="projects">
+{% for item in works %}
+  {% if item.featured[include.placement] %}
+    {% case item.kind %}
+      {% when 'website','case-study','technology-project' %}
+        {% include portfolio_card.html item=item %}
+    {% endcase %}
+  {% endif %}
+{% endfor %}
+</div>

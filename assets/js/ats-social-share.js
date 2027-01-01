@@ -121,27 +121,26 @@
     });
   }
 
-  function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-
-    var textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.setAttribute("readonly", "");
-    textarea.style.position = "absolute";
-    textarea.style.left = "-9999px";
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand("copy");
-    document.body.removeChild(textarea);
-    return Promise.resolve();
+  function copy(root, text) {
+    function manual() {
+      feedback(root, "Select and copy this link: " + text, true);
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      manual();
+      return;
+    }
+    navigator.clipboard.writeText(text).then(function () {
+      feedback(root, "Copied to clipboard");
+    }, manual);
   }
 
-  function feedback(root, message) {
+  function feedback(root, message, persistent) {
     var node = root.querySelector("[data-ats-share-feedback]");
     if (!node) return;
     node.textContent = message;
     node.hidden = false;
     window.clearTimeout(root._atsShareTimer);
+    if (persistent) return;
     root._atsShareTimer = window.setTimeout(function () {
       node.hidden = true;
       node.textContent = "";
@@ -179,16 +178,12 @@
             if (result && result.status === "noop") {
               nativeButton.hidden = true;
               nativeButton.setAttribute("aria-hidden", "true");
-              copy(shareData.url).then(function () {
-                feedback(root, "Copied to clipboard");
-              });
+              copy(root, shareData.url);
             }
           })
           .catch(function (error) {
             if (!error || error.name === "AbortError") return;
-            copy(shareData.url).then(function () {
-              feedback(root, "Copied to clipboard");
-            });
+            copy(root, shareData.url);
           });
       });
     }
@@ -196,9 +191,7 @@
     var copyButton = root.querySelector("[data-ats-copy-link]");
     if (copyButton) {
       copyButton.addEventListener("click", function () {
-        copy(copyButton.getAttribute("data-share-url") || window.location.href).then(function () {
-          feedback(root, "Copied to clipboard");
-        });
+        copy(root, copyButton.getAttribute("data-share-url") || window.location.href);
       });
     }
 

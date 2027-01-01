@@ -2,7 +2,7 @@
 {% if document.share %}
   {% assign share_url = document.url | absolute_url %}
   {% assign share_title = document.share_title | default: document.title | default: site.title %}
-  {% assign share_message = site.social_share.message | default: "See this work from Altus Tech Services:" %}
+  {% assign share_message = document.excerpt | default: site.social_share.message | default: "See this work from Altus Tech Services:" | markdownify | strip_html | strip_newlines %}
   {% assign share_providers = site.social_share.providers %}
   {% if share_providers == nil or share_providers.size == 0 %}
     {% assign share_providers = "linkedin,os-share,print,link" | split: "," %}

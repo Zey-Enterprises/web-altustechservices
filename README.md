@@ -1,6 +1,6 @@
 # Altus Tech Services website
 
-Production website for [Altus Tech Services](https://altustechservices.com), part of the Zey Enterprises portfolio. The site is a fast, static Jekyll build with a locally vendored and customized Minimal Mistakes 4.28.0 foundation, used under its MIT license.
+Production website for [Altus Tech Services](https://altustechservices.com), part of the Zey Enterprises portfolio. The site uses Jekyll, Liquid, and classic Sass. The vendored Minimal Mistakes source remains available under its MIT license but is no longer imported. See DESIGN.md for the visual system.
 
 ## Local development
 
@@ -33,7 +33,7 @@ Substantive pages live in `_pages/`, which is explicitly listed under `include` 
 
 - `index.md`
 - `websites.md`
-- `tech-services.md`
+- `technology.md` (the old path is served by `tech-services.html`, a redirect that preserves fragments and query parameters with JavaScript)
 - `portfolio.md`
 - `pricing.md`
 - `about.md`
@@ -42,6 +42,12 @@ Substantive pages live in `_pages/`, which is explicitly listed under `include` 
 `404.md` stays at the repository root as the error helper page. Normal configuration and repository files also remain at root.
 
 Reusable page components live in `_includes/`. Layouts live in `_layouts/`. Altus-specific Sass is divided across `_sass/ats/`, while the locally vendored Minimal Mistakes foundation is under `_sass/minimal-mistakes/`. Production images and scripts live in `assets/`.
+
+## Page metadata
+
+Use `title` as the canonical page title and default hero heading. Use `excerpt` as the page's human-readable summary for page introductions, listing cards, portfolio details, sharing, and metadata. Add `description` only when a separate search-engine description is genuinely useful; SEO falls back from `description` to `excerpt` to the site description in `_config.yml`.
+
+Use `custom_opening: true` only when supplying a page-specific H1. Projects use their own layout.
 
 ## Portfolio collection
 
@@ -54,7 +60,7 @@ title: "Project name"
 client: "Client name"
 kind: "website" # or case-study, review, testimonial, technology-project
 client_type: "Professional services"
-summary: "Short listing description."
+excerpt: "Short listing and project-detail description."
 website_url: "https://example.com"
 image: "/assets/images/portfolio/example.webp"
 image_alt: "Desktop view of the example website"
@@ -70,29 +76,38 @@ featured:
 sort_order: 10
 ```
 
-The body becomes the project-detail narrative. Templates tolerate fields that do not apply to every `kind`. To add a review or case study, create one file in `_portfolio/`, select the appropriate `kind`, omit inapplicable website fields, and set the desired `featured` placements.
+The body becomes the detail narrative. Set `kind` to `website`, `technology-project`, or `case-study`. Use `featured` to choose placements. Web Design highlights the first featured website by sort order. Home and Portfolio list projects separately from quotes.
+
+## Recommendations
+
+Use only approved material in the repository. Keep private drafts outside the checkout. Create a Markdown file under `_portfolio/recommendations/` with YAML front matter and no body. The folder defaults to `published: false` and `sitemap: false`. Publication is the explicit approval switch. Set `published: true` only after obtaining permission for the quote and public attribution. Both are required. Use a unique filename across the collection. This also makes the detail URL public, though excluded from the sitemap and marked noindex. Never put a draft in the main project folder.
+
+```yaml
+---
+kind: review # or testimonial
+published: false
+title: "" # public page title
+excerpt: "" # public summary
+quote: ""
+attribution: ""
+role: "" # optional approved role or organization
+source_url: "" # optional HTTPS link
+project: "" # optional project filename without extension
+services: [technology, websites] # include only relevant areas
+featured:
+  home: false
+  portfolio: true
+sort_order: 10
+---
+```
+
+Omit unused optional fields. Home shows the first selected quote. Portfolio, matching services, and associated projects show all applicable quotes in order. No matching entries means no section.
 
 ## Contact and scheduling
 
 Canonical contact information, the prefilled email outline, service-area text, and the existing Google Calendar appointment URL are stored in `_data/contact.yml`. Update that file rather than duplicating contact details in page content.
 
-The Google Calendar desktop scheduling proxy is implemented in `_includes/google_scheduling_proxy_button.html`. It uses Google's scheduling popover on desktop and the ordinary appointment URL on mobile or when the scheduling script is unavailable.
-
-## Hero system
-
-`_includes/page__hero.html`, `assets/js/ats-hero-carousel.js`, and the related Altus Sass implement the reusable overlay system. Supported front matter includes:
-
-- `overlay_title`
-- `kicker`
-- `overlay_filter`
-- `overlay_color`
-- `overlay_image` or multiple `overlay_images`
-- `overlay_interval`
-- per-image `focal_point` and `anchor_point`
-- `overlay_title_width` and `mobile_overlay_title_width`
-- action buttons
-
-The carousel respects reduced-motion preferences and retains a useful static first image without JavaScript.
+The shared booking link in `_includes/book.html` opens the configured Google Calendar URL directly. No scheduling script is needed. Arrange onsite visits by email.
 
 ## Local reference material
 

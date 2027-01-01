@@ -1,45 +1,31 @@
 ---
-title: "About Altus"
-description: "Meet Arthur Zey, the owner behind Altus Tech Services, and learn about the systems, networking, web, product, and UX experience behind the work."
+title: About Arthur Zey
+excerpt: "Meet the owner of Altus Tech Services and learn how I approach software, websites, networking, and AI-assisted work."
 permalink: /about/
-tagline: "Owner-led technical work grounded in decades of curiosity, systems thinking, and hands-on problem solving."
-header:
-  kicker: "The person doing the work"
-  overlay_title: "Broad experience, applied directly to your problem."
-  overlay_title_width: "14ch"
-  overlay_image: /assets/images/hero/technical-problem-solving.webp
-  overlay_image_focal_point: "78% 50%"
-  overlay_image_anchor_point: "74% 50%"
+custom_opening: true
 ---
-
-<section class="ats-section ats-about-intro">
-  <div class="ats-about-mark"><img src="{{ '/assets/images/brand/altus-logo-full.webp' | relative_url }}" alt="Altus Tech Services" width="410" height="398"></div>
-  <div><p class="ats-kicker">Altus Tech Services</p><h2>Technical range is part of the service.</h2><p class="ats-large-copy">Altus is intentionally built for problems that cross the usual boundaries between websites, software, infrastructure, networks, accounts, UX, and business operations.</p><p>That does not mean pretending to be every kind of specialist. It means understanding enough of the whole setup to diagnose responsibly, implement the right parts, and recognize when another specialist belongs in the plan.</p></div>
-</section>
-
-<section class="ats-section ats-section--tint ats-arthur">
-  <div class="ats-arthur__photo"><img src="{{ '/assets/images/arthur-zey.webp' | relative_url }}" alt="Arthur Zey, owner of Altus Tech Services" width="800" height="800"></div>
-  <div class="ats-arthur__story">
-    <p class="ats-kicker">About Arthur Zey</p>
-    <h2>I have been the person people bring technology problems to since I was eight.</h2>
-    <p>I was helping neighbors with computers as a child, and that instinct never went away. I have worked as a network administrator, built and managed complex systems, developed custom tools, improved workflows, designed websites, and supported the practical technology needs of businesses and families.</p>
-    <p>My professional experience has also spanned product, engineering, developer experience, technical documentation, and UX leadership at organizations including Amazon, Twitter, Autodesk, Ookla, and Renaissance Periodization. That work taught me to move between the customer’s goal and the technical details without losing either.</p>
-    <p>I have led API and developer-platform work, rebuilt and migrated content systems, worked across software architecture and product strategy, and helped teams turn complicated information into usable experiences. At home in the Colorado mountains, I have configured multiple concurrent internet connections to keep mission-critical work online despite unreliable providers.</p>
-    <p>Altus is where that range becomes a direct service. I like difficult problems, but I especially like making the result understandable and maintainable for the person who has to live with it.</p>
-  </div>
-</section>
-
-<section class="ats-section ats-values">
-  <div class="ats-section-heading ats-section-heading--center"><p class="ats-kicker">How we work</p><h2>Calm analysis. Clear communication. Proportionate solutions.</h2></div>
-  <div class="ats-three-column"><article><h3>Start with the outcome</h3><p>The customer should not need to know whether the problem belongs to DNS, UX, networking, hosting, account administration, or something else before asking for help.</p></article><article><h3>Explain the tradeoffs</h3><p>There is rarely one technically possible answer. We make cost, complexity, reliability, control, and maintenance visible so you can choose responsibly.</p></article><article><h3>Leave it understandable</h3><p>A strong solution is not only functional on launch day. It should be supportable, documented where appropriate, and suited to the people who will operate it.</p></article></div>
-</section>
-
-<section class="ats-section ats-generalist">
-  <div><p class="ats-kicker">The whole situation</p><h2>A technical generalist by design.</h2></div>
+<section class="wrap block pair">
   <div>
-    <p>Real technology problems cross artificial categories. A website issue may involve hosting, DNS, email delivery, analytics, UX, or a business process. A connectivity issue may involve the internet provider, Wi-Fi, routing, hardware, a VPN, or device configuration.</p>
-    <p>Arthur has worked hands-on with technology since the 1990s, across network and IT administration, websites and custom web applications, developer platforms, UX, technical documentation, internet-performance products, customer support, and product leadership. That breadth helps Altus diagnose the whole situation instead of treating one symptom—and recognize when a specialist should take over.</p>
+    <h1>I'm Arthur Zey.</h1>
+    <p>I run Altus Tech Services from the Colorado mountains. I started helping neighbors with computers in the 1990s, when I was still a kid. Later, working at a help desk and administering networks taught me how much you can learn by watching someone try to get their work done.</p>
+    <p>That habit stayed with me as I built web applications, wrote documentation for developers, and moved into product management and leadership. My work on developer platforms and internet performance gave me a close look at how technical decisions affect everyone from API developers to people working from home.</p>
+    <p>I still start by asking how people will use what we build. When I design a website, I plan how visitors will find what they need and how you'll keep the information current. Then I build the site, connect it to your other tools, and test it on different devices.</p>
   </div>
+  <img class="portrait" src="/assets/images/arthur-zey.webp" width="1024" height="1024" alt="Arthur Zey">
 </section>
 
-{% include cta.html scheduler_id="about-closing-scheduler" title="Bring us the problem you need solved." text="You will work directly with Arthur on the analysis and implementation. Start with a free 30-minute conversation about goals, fit, and likely next steps." %}
+<section class="mist"><div class="wrap block split">
+  <h2>Questions about working together</h2>
+  <div>
+    <details open><summary>Why hire a technology professional when I can use AI?</summary>
+      <p>For a straightforward question, an AI assistant may be all you need. I use AI extensively to compare approaches, draft code, and identify what to test.</p>
+      <p>The harder part is deciding what to build. A proposal can work perfectly in isolation and still be costly to maintain, overlook a security requirement, or duplicate something your software already does.</p>
+      <p>I clarify your goals, give the tools relevant context, and evaluate their suggestions against your budget and requirements for reliability and security. I take responsibility for the work, from integrating and testing the result to troubleshooting problems and documenting how it works. If you've already started with AI, I can review what you have.</p>
+    </details>
+    <details><summary>Can you work with what I already have?</summary><p>Yes. I can review a website, network, or business system and compare the cost and disruption of a repair with the benefits of replacing it.</p></details>
+    <details><summary>Can you help before I buy anything?</summary><p>Yes. I can evaluate quotes, check compatibility, and identify costs such as licenses, migration, and staff training. I can also help you decide when a custom tool would pay off.</p></details>
+    <details><summary>Will I be able to manage things myself?</summary><p>Tell me which tasks you want to handle. We can plan for account ownership, documentation, and a walkthrough. I also offer <a href="/pricing/">ongoing support</a>.</p></details>
+    <details><summary>Where do you offer onsite service?</summary><p>I offer onsite visits by arrangement along Colorado's Front Range. I also help individuals and organizations remotely throughout the U.S. <a href="/contact/">See local visit options</a>.</p></details>
+  </div>
+</div></section>
+{% include cta.html %}

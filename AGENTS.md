@@ -36,3 +36,10 @@ During normal interactive development:
 - Do not commit or push unless Arthur explicitly requests it.
 - The tracked pre-push hook is `scripts/git-hooks/pre-push`; the active local copy belongs at `.git/hooks/pre-push` with executable permissions.
 - Never test the `dev` or `staging` hook path by pushing to a real remote unless Arthur explicitly requests that push.
+
+## Editorial standards
+
+- Write clear, substantive American English. Use the Oxford comma in every series of three or more items, including headings and metadata. Use straight quotation marks and apostrophes. Preserve verbatim quotations and official names.
+- Write in Arthur's voice for personal experience and commitments. Distinguish available services from verified work. Never invent outcomes, endorsements, credentials, or guarantees.
+- Use consistent terminology, including onsite, remote, website, Wi-Fi, IT, and AI. Explain technical choices in terms of their practical value.
+- Proofread all new or modified public content in context, including titles, excerpts, metadata, captions, alternative text, accessible labels, and shared components. Check the rendered wording and line breaks.

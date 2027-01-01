@@ -1,0 +1,18 @@
+{% assign quotes = site.portfolio | where: "published", true | sort: "sort_order" %}
+{% capture entries %}
+{% for review in quotes %}
+  {% unless review.kind == "review" or review.kind == "testimonial" %}{% continue %}{% endunless %}
+  {% unless review.published == true and review.quote and review.attribution and review.quote != empty and review.attribution != empty %}{% continue %}{% endunless %}
+  {% if include.project %}
+    {% unless review.project == include.project %}{% continue %}{% endunless %}
+  {% elsif include.service %}
+    {% unless review.services contains include.service %}{% continue %}{% endunless %}
+  {% elsif review.featured[include.placement] != true %}{% continue %}{% endif %}
+  <figure><blockquote>{{ review.quote | escape }}</blockquote>
+    <figcaption>{{ review.attribution | escape }}{% if review.role and review.role != empty %}, {{ review.role | escape }}{% endif %}{% if review.source_url and review.source_url != empty %} · <a href="{{ review.source_url | escape }}">Source</a>{% endif %}</figcaption>
+  </figure>
+  {% if include.placement == "home" %}{% break %}{% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign entries = entries | strip %}
+{% if entries != empty %}<section class="wrap block rule"><h2>Client recommendations</h2>{{ entries }}</section>{% endif %}

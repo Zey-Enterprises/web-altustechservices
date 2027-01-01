@@ -1,33 +1,26 @@
 ---
-title: "ArthurZey.com"
+title: "arthurzey.com"
 client: "Arthur Zey"
 kind: "website"
 client_type: "Personal publishing"
-summary: "A deliberately unconventional personal site with a bold editorial system, responsive layouts, and room for long-form writing and distinctive visual identity."
+excerpt: "My personal publishing site pairs a science-fiction interface with long-form writing."
 website_url: "https://www.arthurzey.com"
 image: "/assets/images/portfolio/arthurzey.webp"
-image_alt: "Desktop view of the ArthurZey.com personal website"
+image_alt: "Desktop view of the arthurzey.com personal website"
 services:
   - "Web design"
   - "Web development"
   - "Responsive design"
   - "Information architecture"
 technologies:
-  - "Custom front-end"
+  - "Custom front end"
 featured:
-  home: true
+  home: false
   websites: true
   portfolio: true
-sort_order: 10
-header:
-  kicker: "Website portfolio"
-  overlay_title: "ArthurZey.com"
-  overlay_image: "/assets/images/portfolio/arthurzey.webp"
-  overlay_filter: "linear-gradient(90deg, rgba(7,24,34,.96), rgba(7,24,34,.72) 48%, rgba(7,24,34,.18))"
-  overlay_title_width: "12ch"
+sort_order: 50
 ---
 
-This personal site called for a visual language with more personality than a conventional professional template. The result treats layout, color, typography, and navigation as an integrated system while keeping the content usable across screen sizes.
+I wanted my personal site to feel like a control console while leaving enough space to read an essay. The LCARS-inspired navigation uses color, curved panels, and condensed type to separate controls from the writing.
 
-The project demonstrates that a website can be expressive without giving up structure, accessibility, or a clear path through the material.
-
+I adapted the layout for smaller screens so readers can move between personal notes and recipes without losing space for the text.

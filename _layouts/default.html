@@ -3,12 +3,12 @@
   <head>
     {% include head.html %}
   </head>
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes %} {{ page.classes | join: ' ' }}{% endif %}">
-    <a class="ats-skip-link" href="#main">Skip to main content</a>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
     {% include masthead.html %}
-    <div class="initial-content">
+    <main id="main" tabindex="-1">
       {{ content }}
-    </div>
+    </main>
     {% include footer.html %}
     {% include scripts.html %}
   </body>

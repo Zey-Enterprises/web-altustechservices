@@ -3,7 +3,7 @@ title: "Integrated Fitness Coaching"
 client: "Integrated Fitness Coaching"
 kind: "website"
 client_type: "Coaching practice"
-summary: "A content-rich coaching site that combines a polished service experience with extensive educational resources, scheduling, results material, and custom publishing tools."
+excerpt: "A coaching practice and an educational library share a site. Visitors can compare services, book a consultation, or explore the research."
 website_url: "https://www.integratedfitnesscoaching.com"
 image: "/assets/images/portfolio/integratedfitnesscoaching.webp"
 image_alt: "Desktop view of the Integrated Fitness Coaching website"
@@ -20,16 +20,9 @@ featured:
   home: true
   websites: true
   portfolio: true
-sort_order: 30
-header:
-  kicker: "Website portfolio"
-  overlay_title: "Integrated Fitness Coaching"
-  overlay_image: "/assets/images/portfolio/integratedfitnesscoaching.webp"
-  overlay_filter: "linear-gradient(90deg, rgba(7,24,34,.96), rgba(7,24,34,.72) 48%, rgba(7,24,34,.18))"
-  overlay_title_width: "15ch"
+sort_order: 10
 ---
 
-Integrated Fitness Coaching needed more than a brochure site. Its public-facing service pages, consultation flow, resource library, testimonials, case studies, and specialized editorial components all had to feel like one coherent experience.
+I wanted to introduce my coaching practice while giving readers access to articles, case studies, and client experiences. I separated the service and resource paths so a first visit doesn't require navigating an entire library.
 
-The work includes a customized responsive design system and purpose-built Jekyll components while preserving the performance and operational simplicity of a static site.
-
+I built custom Jekyll components for citations and annotations, giving readers a way to check sources while keeping the main text readable. Visitors can book a consultation directly from the service pages.

@@ -1,0 +1,2 @@
+{% assign contact = site.data.contact %}
+<a data-email href="mailto:{{ contact.email }}?subject={{ contact.email_subject | uri_escape }}&amp;body={{ contact.email_body | uri_escape }}">{{ contact.email }}</a>

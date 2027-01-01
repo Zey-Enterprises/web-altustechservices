@@ -1,16 +1,13 @@
 main:
-  - title: "Home"
-    url: /
-  - title: "Websites"
+  - title: Web Design
     url: /websites/
-  - title: "Tech Services"
-    url: /tech-services/
-  - title: "Portfolio"
+  - title: Technology Services
+    url: /technology/
+  - title: Portfolio
     url: /portfolio/
-  - title: "Pricing"
+  - title: Pricing
     url: /pricing/
-  - title: "About"
+  - title: About
     url: /about/
-  - title: "Contact"
+  - title: Contact
     url: /contact/
-

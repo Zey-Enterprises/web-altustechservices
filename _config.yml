@@ -1,6 +1,6 @@
 title: "Altus Tech Services"
 title_separator: "|"
-description: "Professional websites and practical technology help for small businesses, professionals, organizations, and Colorado Front Range clients."
+description: "Arthur Zey builds websites, custom software, and reliable networks. He provides IT support nationwide and onsite along Colorado's Front Range."
 url: "https://altustechservices.com"
 baseurl: ""
 repository: "Zey-Enterprises/web-altustechservices"
@@ -10,17 +10,18 @@ permalink: /:title/
 
 logo: "/assets/images/brand/altus-logo-full.webp"
 masthead_logo: "/assets/images/brand/altus-mark.webp"
-og_image: "/assets/images/hero/web-design.webp"
-og_image_alt: "A professional website design workspace in the Altus Tech Services color palette"
-minimal_mistakes_skin: "ats"
-search: false
-
+og_image: "/assets/images/brand/altus-logo-full.webp"
+og_image_alt: "Altus Tech Services"
 plugins:
   - jekyll-include-cache
   - jekyll-sitemap
   - jekyll-seo-tag
 
 exclude:
+  - AGENTS.md
+  - DESIGN.md
+  - scripts/
+  - .playwright-cli/
   - .codex/
   - .bundle/
   - .jekyll-cache/
@@ -42,21 +43,10 @@ collections:
 
 defaults:
   - scope:
-      path: ""
-    values:
-      layout: page
-      classes: wide
-      header:
-        overlay_color: "#0d2734"
-        overlay_filter: "linear-gradient(90deg, rgba(7, 24, 34, 0.96) 0%, rgba(7, 24, 34, 0.78) 48%, rgba(7, 24, 34, 0.20) 100%)"
-        overlay_image_focal_point: "66% 50%"
-        overlay_image_anchor_point: "66% 50%"
-  - scope:
       path: "_pages"
       type: pages
     values:
       layout: page
-      classes: wide
       permalink: /:basename/
   - scope:
       path: ""
@@ -65,9 +55,15 @@ defaults:
       layout: portfolio
       share: true
 
+  - scope:
+      path: "_portfolio/recommendations"
+    values:
+      published: false
+      sitemap: false
+
 social:
   name: "Altus Tech Services"
-  type: "ProfessionalService"
+  type: "Organization"
   links:
     - "https://www.linkedin.com/company/altus-tech-services/"
     - "https://nextdoor.com/page/altus-tech-services-bailey-co"
@@ -80,7 +76,7 @@ footer:
       icon: "fab fa-linkedin"
       url: "https://www.linkedin.com/company/altus-tech-services/"
     - label: "Nextdoor"
-      icon: "fas fa-house"
+      icon: "fas fa-house-chimney"
       url: "https://nextdoor.com/page/altus-tech-services-bailey-co"
     - label: "Yelp"
       icon: "fab fa-yelp"
